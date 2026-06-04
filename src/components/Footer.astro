@@ -1,0 +1,81 @@
+---
+/*
+  PIE DE PÁGINA (Footer)
+  ------------------------------------------------------------
+  Banda verde bosque con el logo, los enlaces de navegación,
+  las redes sociales y el aviso de derechos reservados.
+*/
+import Logo from "./Logo.astro";
+import { site, navLinks } from "../config";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-forest text-cream/90">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+    <!-- Columna 1: logo + descripción -->
+    <div>
+      <Logo class="text-cream" />
+      <p class="mt-4 max-w-xs text-sm text-cream/70">
+        Rancho y jardín de eventos en {site.location}. Un escenario elegante y
+        natural para tu celebración.
+      </p>
+    </div>
+
+    <!-- Columna 2: navegación -->
+    <div>
+      <h3 class="mb-3 text-lg font-semibold text-cream">Navegación</h3>
+      <ul class="space-y-2 text-sm">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-cream/70 transition hover:text-cream">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Columna 3: redes sociales -->
+    <div>
+      <h3 class="mb-3 text-lg font-semibold text-cream">Síguenos</h3>
+      <div class="flex gap-4">
+        <!-- Facebook -->
+        <a
+          href={site.social.facebook}
+          target="_blank"
+          rel="noopener"
+          aria-label="Facebook de Hacienda Olivares"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-cream/10 transition hover:bg-cream/20"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 9h3l.4-3H14V4.5c0-.9.3-1.5 1.6-1.5H17V.3C16.7.2 15.8 0 14.7 0 12.3 0 10.7 1.5 10.7 4.2V6H8v3h2.7v9H14V9z"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a
+          href={site.social.instagram}
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram de Hacienda Olivares"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-cream/10 transition hover:bg-cream/20"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Línea inferior: derechos reservados -->
+  <div class="border-t border-cream/10">
+    <p class="mx-auto max-w-6xl px-4 py-6 text-xs text-cream/60 sm:px-6">
+      © {year} Hacienda Olivares. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>

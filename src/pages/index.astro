@@ -1,0 +1,31 @@
+---
+/*
+  PÁGINA DE INICIO (provisional)
+  ------------------------------------------------------------
+  Por ahora es una versión sencilla para revisar la estructura,
+  los colores y las tipografías. En el siguiente paso la armaremos
+  a detalle (hero con foto, intro, galería, testimonios y FAQ).
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <section class="mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 md:py-36">
+    <p class="text-sm uppercase tracking-[0.3em] text-olive">Xico, Veracruz</p>
+    <h1 class="mt-4 text-5xl text-brown md:text-7xl">Hacienda Olivares</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-ink/80">
+      Un rancho y jardín de eventos donde la elegancia se encuentra con la
+      naturaleza.
+    </p>
+    <a
+      href="/agendar"
+      class="mt-8 inline-block rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
+    >
+      Agenda una visita
+    </a>
+    <p class="mt-12 text-xs text-ink/40">
+      (Página de inicio en construcción — la armaremos a detalle en el siguiente
+      paso.)
+    </p>
+  </section>
+</BaseLayout>

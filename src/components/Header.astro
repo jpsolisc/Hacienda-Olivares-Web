@@ -1,0 +1,96 @@
+---
+/*
+  ENCABEZADO (Header)
+  ------------------------------------------------------------
+  Barra superior fija con el logo, los enlaces de navegación y
+  un botón de llamada a la acción ("Agenda una visita").
+  En pantallas de celular, los enlaces se ocultan detrás de un
+  botón de menú (☰) que se abre y cierra con un poco de JavaScript.
+*/
+import Logo from "./Logo.astro";
+import { navLinks } from "../config";
+
+// Detecta en qué página estamos para resaltar el enlace activo.
+const pathname = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? pathname === "/" : pathname.startsWith(href);
+---
+
+<header class="sticky top-0 z-40 border-b border-brown/10 bg-cream/90 backdrop-blur">
+  <nav class="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <!-- Logo (enlace al inicio) -->
+    <a href="/" class="transition hover:opacity-80" aria-label="Ir al inicio">
+      <Logo />
+    </a>
+
+    <!-- Enlaces para computadora (se ocultan en celular) -->
+    <div class="hidden items-center gap-8 md:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class={`text-sm tracking-wide transition hover:text-olive ${
+              isActive(link.href) ? "font-medium text-olive" : "text-brown"
+            }`}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="/agendar"
+        class="rounded-full bg-olive px-5 py-2 text-sm text-cream transition hover:bg-olive-dark"
+      >
+        Agenda una visita
+      </a>
+    </div>
+
+    <!-- Botón de menú para celular -->
+    <button
+      id="menu-toggle"
+      class="text-brown md:hidden"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Menú desplegable para celular (oculto por defecto) -->
+  <div id="mobile-menu" class="hidden border-t border-brown/10 bg-cream md:hidden">
+    <div class="flex flex-col gap-3 px-4 py-4">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class={`py-1 ${
+              isActive(link.href) ? "font-medium text-olive" : "text-brown"
+            }`}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="/agendar"
+        class="mt-2 rounded-full bg-olive px-5 py-2 text-center text-cream"
+      >
+        Agenda una visita
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Abre y cierra el menú en celular al tocar el botón ☰
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden");
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+  });
+</script>

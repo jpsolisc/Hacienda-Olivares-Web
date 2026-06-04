@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+  ======================================================
+  TEMA "OLIVAR" — Hacienda Olivares
+  ------------------------------------------------------
+  Aquí definimos los colores y tipografías de la marca.
+  Al declararlos dentro de @theme, Tailwind crea clases
+  automáticamente, por ejemplo:
+    bg-cream   -> fondo color crema
+    text-brown -> texto color café
+    bg-olive   -> fondo color olivo
+  ======================================================
+*/
+@theme {
+  /* Colores de la marca */
+  --color-cream: #f6f1e7;       /* fondo crema / marfil */
+  --color-brown: #5c4433;       /* café cálido: títulos y logo */
+  --color-olive: #7e8259;       /* verde olivo: botones, enlaces, acentos */
+  --color-forest: #2c3526;      /* verde bosque: secciones a todo lo ancho */
+
+  /* Tonos de apoyo (para hover, bordes y texto de cuerpo) */
+  --color-ink: #4a4036;         /* texto de párrafos (café suave y legible) */
+  --color-olive-dark: #6a6e4a;  /* olivo más oscuro: hover de botones */
+  --color-cream-dark: #ece4d2;  /* crema más oscuro: bordes y tarjetas */
+
+  /* Tipografías */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;            /* cuerpo */
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;          /* títulos */
+}
+
+/*
+  Estilos base que se aplican a todo el sitio.
+  - El cuerpo usa el fondo crema y la tipografía Inter.
+  - Los títulos (h1–h4) usan la serif elegante Cormorant Garamond.
+*/
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-brown;
+  }
+}

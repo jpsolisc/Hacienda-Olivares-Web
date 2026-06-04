@@ -1,0 +1,24 @@
+---
+/*
+  LOGO (marca tipográfica provisional)
+  ------------------------------------------------------------
+  Por ahora mostramos el nombre "HACIENDA OLIVARES" con letras
+  elegantes, porque todavía no tenemos el archivo del logo.
+
+  👉 CUANDO TENGAS EL LOGO:
+     1. Guarda la imagen en:  public/images/logo.png
+     2. Borra el bloque <span>...</span> de abajo.
+     3. Descomenta la línea <img ... /> que está justo debajo.
+*/
+interface Props {
+  class?: string; // permite cambiar el color del texto (ej. "text-cream" en el pie de página)
+}
+const { class: className = "text-brown" } = Astro.props;
+---
+
+{/* <img src="/images/logo.png" alt="Hacienda Olivares" class="h-14 w-auto" /> */}
+
+<span class={`font-serif leading-none ${className}`}>
+  <span class="block text-xl font-semibold tracking-wide md:text-2xl">HACIENDA</span>
+  <span class="block text-sm tracking-[0.35em] md:text-base">OLIVARES</span>
+</span>

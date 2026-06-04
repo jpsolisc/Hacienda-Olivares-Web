@@ -1,0 +1,88 @@
+---
+/*
+  PLANTILLA BASE (BaseLayout)
+  ------------------------------------------------------------
+  Esta es la "estructura" que comparten TODAS las páginas:
+    - El <head> con el título, la descripción y las etiquetas
+      Open Graph (para que los enlaces se vean bien al compartirse
+      en WhatsApp, Facebook e Instagram).
+    - Las tipografías de Google Fonts.
+    - El encabezado, el pie de página y el botón de WhatsApp.
+
+  Cada página solo necesita "envolver" su contenido con <BaseLayout>
+  y pasarle un título y una descripción propios.
+*/
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { site } from "../config";
+
+interface Props {
+  title?: string;       // título de la página
+  description?: string; // descripción para buscadores y al compartir
+  image?: string;       // imagen para compartir (opcional)
+}
+
+const {
+  title = site.name,
+  description = site.description,
+  image = site.ogImage,
+} = Astro.props;
+
+// Si es la página de inicio, mostramos un título completo de marca.
+const fullTitle =
+  title === site.name
+    ? `${site.name} — Rancho y Jardín de Eventos`
+    : `${title} | ${site.name}`;
+
+// URLs absolutas (necesarias para SEO y para compartir correctamente).
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImageUrl = new URL(image, site.url).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph: vista previa al compartir en WhatsApp / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts: Cormorant Garamond (títulos) + Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+  </body>
+</html>
