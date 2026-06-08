@@ -57,7 +57,9 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
 ## Build order (one page at a time, pause for review after each)
 
 1. ✅ Scaffold + site-wide layout (header, footer, WhatsApp button, SEO/OG) — DONE & committed
-2. ✅ **Home / Inicio** (`index.astro`) — DONE & committed (approved by friend). Still uses placeholder photos + example copy pending real assets.
+2. ✅ **Home / Inicio** (`index.astro`) — DONE & committed. Real photos wired in
+   (hero, intro, gallery). Copy refined. Testimonials are still EXAMPLE text (owner
+   will provide real ones later).
 3. ⬜ **Fotos** gallery (`fotos.astro`) — NEXT
 4. ⬜ **Servicios** (`servicios.astro`)
 5. ⬜ **Agendar** — Cal.com embed (`agendar.astro`)
@@ -66,8 +68,9 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
 
 ## ⏳ CURRENT STATUS (update this line as we go)
 
-**Home page approved & committed.** Currently swapping in REAL photos (hero, intro,
-gallery) — owner is providing them. After photos + final copy, build the Fotos page next.
+**Home page done & committed with real photos.** Next: build the Fotos (gallery) page.
+Owner still owes: real testimonials, WhatsApp number, logo, og-image, gallery photos,
+plus Web3Forms key + Cal.com snippet for later pages.
 
 ## Account ownership
 

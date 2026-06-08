@@ -1,18 +1,159 @@
 ---
 /*
-  PÁGINA DE FOTOS (provisional)
-  La construiremos a detalle en su propio paso, con la galería de imágenes.
+  PÁGINA DE FOTOS (galería)
+  ------------------------------------------------------------
+  La galería se arma SOLA a partir de las imágenes que haya en la
+  carpeta:  public/images/fotos/
+
+  👉 PARA AGREGAR O QUITAR FOTOS:
+     Solo agrega o borra archivos (.jpg / .png / .webp) en esa carpeta.
+     La galería se actualiza automáticamente; no hay que tocar el código.
+     (Consejo: nómbralas en orden, ej. galeria-01.jpg, galeria-02.jpg…)
+
+  Al tocar una foto se abre en grande (lightbox), con flechas para
+  navegar, teclado (← → y Esc) y clic afuera para cerrar.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import fs from "node:fs";
+import path from "node:path";
+
+// Leemos la lista de imágenes de la carpeta al construir el sitio.
+const carpeta = path.join(process.cwd(), "public/images/fotos");
+const fotos = fs
+  .readdirSync(carpeta)
+  .filter((nombre) => /\.(jpe?g|png|webp)$/i.test(nombre))
+  .sort()
+  .map((nombre) => `/images/fotos/${nombre}`);
 ---
 
 <BaseLayout
   title="Fotos"
-  description="Galería de fotos de Hacienda Olivares, rancho y jardín de eventos en Xico, Veracruz."
+  description="Galería de fotos de Hacienda Olivares: jardines, espacios y celebraciones en Xico, Veracruz."
 >
-  <section class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6">
+  <!-- Encabezado -->
+  <section class="mx-auto max-w-6xl px-4 pb-8 pt-16 text-center sm:px-6 md:pt-24">
     <p class="text-sm uppercase tracking-[0.3em] text-olive">Galería</p>
-    <h1 class="mt-4 text-4xl text-brown md:text-5xl">Fotos</h1>
-    <p class="mt-4 text-ink/60">Próximamente</p>
+    <h1 class="mt-3 text-4xl text-brown md:text-5xl">Momentos en Hacienda Olivares</h1>
+    <p class="mx-auto mt-4 max-w-xl text-ink/70">
+      Recorre nuestros espacios y rincones. Toca cualquier foto para verla en grande.
+    </p>
   </section>
+
+  <!-- Galería estilo mosaico (columnas) -->
+  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6" data-galeria>
+    <div class="columns-2 gap-4 md:columns-3 lg:columns-4">
+      {
+        fotos.map((src, i) => (
+          <img
+            src={src}
+            alt={`Foto ${i + 1} de Hacienda Olivares`}
+            loading="lazy"
+            decoding="async"
+            class="mb-4 block w-full cursor-pointer break-inside-avoid rounded-xl shadow-sm transition hover:opacity-90"
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <!--
+    LIGHTBOX (visor a pantalla completa)
+    Está oculto por defecto; el JavaScript de abajo lo muestra al tocar una foto.
+  -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4"
+  >
+    <!-- Cerrar -->
+    <button
+      id="lb-close"
+      aria-label="Cerrar"
+      class="absolute right-5 top-5 text-cream/80 transition hover:text-cream"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Anterior -->
+    <button
+      id="lb-prev"
+      aria-label="Anterior"
+      class="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-cream/80 transition hover:bg-white/10 hover:text-cream sm:left-5"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Imagen grande -->
+    <img id="lightbox-img" src="" alt="" class="max-h-[88vh] max-w-[92vw] rounded-lg object-contain" />
+
+    <!-- Siguiente -->
+    <button
+      id="lb-next"
+      aria-label="Siguiente"
+      class="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full text-cream/80 transition hover:bg-white/10 hover:text-cream sm:right-5"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
 </BaseLayout>
+
+<script>
+  // ----- Lógica del lightbox (visor de fotos) -----
+  const galeria = document.querySelector("[data-galeria]");
+  const imgs = galeria ? Array.from(galeria.querySelectorAll("img")) : [];
+  const overlay = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  let current = 0;
+
+  function actualizar() {
+    const img = imgs[current];
+    if (img && lbImg) {
+      lbImg.setAttribute("src", img.getAttribute("src") || "");
+      lbImg.setAttribute("alt", img.getAttribute("alt") || "");
+    }
+  }
+  function abrir(i: number) {
+    current = i;
+    actualizar();
+    overlay?.classList.remove("hidden");
+    overlay?.classList.add("flex");
+    document.body.style.overflow = "hidden"; // bloquea el scroll de fondo
+  }
+  function cerrar() {
+    overlay?.classList.add("hidden");
+    overlay?.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+  function mover(delta: number) {
+    current = (current + delta + imgs.length) % imgs.length;
+    actualizar();
+  }
+
+  imgs.forEach((img, i) => img.addEventListener("click", () => abrir(i)));
+  document.getElementById("lb-close")?.addEventListener("click", cerrar);
+  document.getElementById("lb-prev")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    mover(-1);
+  });
+  document.getElementById("lb-next")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    mover(1);
+  });
+  // Cerrar al tocar el fondo oscuro (pero no al tocar la imagen o los botones)
+  overlay?.addEventListener("click", (e) => {
+    if (e.target === overlay) cerrar();
+  });
+  // Teclado: Esc para cerrar, flechas para navegar
+  document.addEventListener("keydown", (e) => {
+    if (!overlay || overlay.classList.contains("hidden")) return;
+    if (e.key === "Escape") cerrar();
+    if (e.key === "ArrowLeft") mover(-1);
+    if (e.key === "ArrowRight") mover(1);
+  });
+</script>
