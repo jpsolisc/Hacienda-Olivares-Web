@@ -15,7 +15,6 @@
      por información real cuando la tengas.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ImagePlaceholder from "../components/ImagePlaceholder.astro";
 
 // Testimonios de EJEMPLO. Reemplázalos por opiniones reales de tus clientes.
 const testimonios = [
@@ -76,19 +75,18 @@ const faqs = [
   -->
   <section
     class="relative flex min-h-[85vh] items-center justify-center bg-forest bg-cover bg-center"
-    style="background-image: linear-gradient(180deg, rgba(44,53,38,0.55), rgba(44,53,38,0.75));"
-    {/* style="background-image: linear-gradient(180deg, rgba(44,53,38,0.45), rgba(44,53,38,0.65)), url('/images/hero.jpg');" */}
+    style="background-image: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(20,26,17,0.6), rgba(20,26,17,0) 72%), linear-gradient(180deg, rgba(44,53,38,0.5), rgba(44,53,38,0.7)), url('/images/hero.jpg');"
   >
-    <div class="mx-auto max-w-3xl px-4 text-center text-cream sm:px-6">
-      <p class="text-sm uppercase tracking-[0.35em] text-cream/80">
-        Xico, Veracruz
+    <div class="mx-auto max-w-3xl px-4 text-center text-cream [text-shadow:0_1px_14px_rgba(0,0,0,0.5)] sm:px-6">
+      <p class="text-sm uppercase tracking-[0.35em] text-cream/85">
+        Venue de bodas · Xico, Veracruz
       </p>
       <h1 class="mt-5 text-5xl text-cream md:text-7xl">
         Donde tu historia<br />de amor cobra vida
       </h1>
       <p class="mx-auto mt-6 max-w-xl text-lg text-cream/90">
-        Un rancho y jardín de eventos donde la elegancia se encuentra con la
-        naturaleza.
+        Un venue exclusivo para bodas, donde la elegancia y los paisajes de Xico
+        crean el escenario perfecto para tu gran día.
       </p>
       <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <a
@@ -124,9 +122,9 @@ const faqs = [
         </h2>
         <p class="mt-6 text-ink/80">
           En Hacienda Olivares celebramos los momentos más importantes de tu
-          vida rodeados de naturaleza. Entre jardines, árboles y los atardeceres
-          de Xico, creamos el ambiente perfecto para tu boda o evento especial.
-          <span class="text-ink/50">(Texto de ejemplo: edítalo con la historia real del rancho.)</span>
+          vida rodeados de naturaleza. Entre jardines y senderos, una vasta flora
+          y la fauna que habita el rancho crean el ambiente perfecto para tu boda
+          o evento especial.
         </p>
         <a
           href="/servicios"
@@ -138,9 +136,12 @@ const faqs = [
 
       <!-- Imagen en marco curvo (estilo arco) -->
       <div class="mx-auto w-full max-w-sm">
-        <ImagePlaceholder
-          label="Foto del rancho"
-          class="aspect-[3/4] w-full overflow-hidden rounded-t-[140px] rounded-b-3xl shadow-sm"
+        <img
+          src="/images/intro.jpg"
+          alt="Jardines de Hacienda Olivares en Xico, Veracruz"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[3/4] w-full rounded-t-[140px] rounded-b-3xl object-cover shadow-sm"
         />
       </div>
     </div>
@@ -159,9 +160,27 @@ const faqs = [
       </div>
 
       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <ImagePlaceholder label="Jardín" class="aspect-[4/5] overflow-hidden rounded-2xl" />
-        <ImagePlaceholder label="Ceremonia" class="aspect-[4/5] overflow-hidden rounded-2xl" />
-        <ImagePlaceholder label="Atardecer" class="aspect-[4/5] overflow-hidden rounded-2xl" />
+        <img
+          src="/images/jardin.jpg"
+          alt="Jardín de Hacienda Olivares"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/5] w-full rounded-2xl object-cover"
+        />
+        <img
+          src="/images/ceremonia.jpg"
+          alt="Espacio para ceremonias en Hacienda Olivares"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/5] w-full rounded-2xl object-cover"
+        />
+        <img
+          src="/images/atardecer.jpg"
+          alt="Atardecer en Hacienda Olivares"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/5] w-full rounded-2xl object-cover"
+        />
       </div>
 
       <div class="mt-10 text-center">
@@ -211,9 +230,6 @@ const faqs = [
         ))
       }
     </div>
-    <p class="mt-6 text-center text-xs text-ink/40">
-      (Testimonios de ejemplo — los cambiamos por opiniones reales cuando las tengas.)
-    </p>
   </section>
 
   <!--
@@ -224,7 +240,7 @@ const faqs = [
   <section class="bg-forest">
     <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
       <h2 class="text-4xl text-cream md:text-5xl">
-        ¿Lista para conocer Hacienda Olivares?
+        Conoce Hacienda Olivares sin compromiso
       </h2>
       <p class="mx-auto mt-5 max-w-xl text-cream/80">
         Agenda una visita sin compromiso y descubre por qué somos el lugar
