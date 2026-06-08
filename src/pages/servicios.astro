@@ -1,18 +1,135 @@
 ---
 /*
-  PÁGINA DE SERVICIOS (provisional)
-  La construiremos a detalle en su propio paso, con la lista de servicios.
+  PÁGINA DE SERVICIOS
+  ------------------------------------------------------------
+  Muestra los servicios del rancho en filas alternadas (foto + texto).
+
+  📷 FOTOS: cada servicio busca su foto automáticamente en
+     public/images/servicios/ con el nombre de su "slug":
+       eventos      -> eventos.jpg
+       hospedaje    -> hospedaje.jpg
+       corporativos -> corporativos.jpg
+     Si la foto existe, se muestra; si no, aparece un marcador elegante.
+     Para poner una foto real, solo arrastra el archivo a esa carpeta.
+
+  ✍️ TEXTOS: las descripciones de abajo son una primera versión.
+     Edítalas con la información real (capacidades, incluye/ no incluye, etc.).
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ImagePlaceholder from "../components/ImagePlaceholder.astro";
+import fs from "node:fs";
+import path from "node:path";
+
+// Busca la foto de un servicio en la carpeta (acepta varias extensiones).
+const carpeta = path.join(process.cwd(), "public/images/servicios");
+function buscarFoto(slug: string): string | null {
+  for (const ext of ["jpg", "jpeg", "png", "webp"]) {
+    if (fs.existsSync(path.join(carpeta, `${slug}.${ext}`))) {
+      return `/images/servicios/${slug}.${ext}`;
+    }
+  }
+  return null;
+}
+
+const servicios = [
+  {
+    slug: "eventos",
+    titulo: "Eventos",
+    descripcion:
+      "Bodas, XV años y celebraciones especiales en un entorno natural y elegante. Disfruta de espacios al aire libre para tu ceremonia y recepción, rodeados de jardines y de la belleza del rancho.",
+    foto: buscarFoto("eventos"),
+  },
+  {
+    slug: "hospedaje",
+    titulo: "Hospedaje",
+    descripcion:
+      "Prolonga la celebración con tranquilidad: ofrecemos hospedaje dentro del rancho para que tú y tus invitados vivan la experiencia completa, despertando rodeados de naturaleza.",
+    foto: buscarFoto("hospedaje"),
+  },
+  {
+    slug: "corporativos",
+    titulo: "Eventos corporativos",
+    descripcion:
+      "Reuniones, retiros y eventos de empresa en un ambiente privado y sereno, lejos del ruido de la ciudad. El lugar ideal para conectar, planear y celebrar en equipo.",
+    foto: buscarFoto("corporativos"),
+  },
+];
 ---
 
 <BaseLayout
   title="Servicios"
-  description="Servicios de Hacienda Olivares para bodas y eventos en Xico, Veracruz."
+  description="Servicios de Hacienda Olivares en Xico, Veracruz: eventos y bodas, hospedaje y eventos corporativos."
 >
-  <section class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6">
+  <!-- Encabezado -->
+  <section class="mx-auto max-w-6xl px-4 pb-6 pt-16 text-center sm:px-6 md:pt-24">
     <p class="text-sm uppercase tracking-[0.3em] text-olive">Lo que ofrecemos</p>
-    <h1 class="mt-4 text-4xl text-brown md:text-5xl">Servicios</h1>
-    <p class="mt-4 text-ink/60">Próximamente</p>
+    <h1 class="mt-3 text-4xl text-brown md:text-5xl">Nuestros servicios</h1>
+    <p class="mx-auto mt-4 max-w-xl text-ink/70">
+      En Hacienda Olivares creamos experiencias inolvidables en un escenario
+      natural y elegante.
+    </p>
+  </section>
+
+  <!-- Lista de servicios (filas alternadas) -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="space-y-16 md:space-y-24">
+      {
+        servicios.map((s, i) => (
+          <div class="grid items-center gap-10 md:grid-cols-2">
+            {/* Foto (alterna de lado en pantallas grandes) */}
+            <div class={i % 2 === 1 ? "md:order-2" : ""}>
+              {s.foto ? (
+                <img
+                  src={s.foto}
+                  alt={`${s.titulo} en Hacienda Olivares`}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/3] w-full rounded-3xl object-cover shadow-sm"
+                />
+              ) : (
+                <ImagePlaceholder
+                  label={`Foto de ${s.titulo.toLowerCase()}`}
+                  class="aspect-[4/3] w-full rounded-3xl"
+                />
+              )}
+            </div>
+
+            {/* Texto */}
+            <div class={i % 2 === 1 ? "md:order-1" : ""}>
+              <p class="text-sm uppercase tracking-[0.3em] text-olive">
+                0{i + 1}
+              </p>
+              <h2 class="mt-2 text-3xl text-brown md:text-4xl">{s.titulo}</h2>
+              <p class="mt-4 text-ink/80">{s.descripcion}</p>
+              <a
+                href="/contacto"
+                class="mt-6 inline-block text-olive underline-offset-4 transition hover:underline"
+              >
+                Solicita más información →
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Banda verde: invitación final -->
+  <section class="bg-forest">
+    <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <h2 class="text-4xl text-cream md:text-5xl">
+        ¿Tienes un evento en mente?
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-cream/80">
+        Cuéntanos qué imaginas y te ayudamos a hacerlo realidad en Hacienda
+        Olivares.
+      </p>
+      <a
+        href="/agendar"
+        class="mt-8 inline-block rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
+      >
+        Agenda una visita
+      </a>
+    </div>
   </section>
 </BaseLayout>

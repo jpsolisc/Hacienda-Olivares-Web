@@ -60,17 +60,19 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
 2. ✅ **Home / Inicio** (`index.astro`) — DONE & committed. Real photos wired in
    (hero, intro, gallery). Copy refined. Testimonials are still EXAMPLE text (owner
    will provide real ones later).
-3. ⬜ **Fotos** gallery (`fotos.astro`) — NEXT
-4. ⬜ **Servicios** (`servicios.astro`)
+3. ✅ **Fotos** gallery (`fotos.astro`) — DONE & committed. Auto-reads `public/images/fotos/`
+   (37 photos: galeria-01..37), masonry mosaic + full-screen lightbox.
+4. 🔶 **Servicios** (`servicios.astro`) — NEXT (awaiting service list, descriptions, photos)
 5. ⬜ **Agendar** — Cal.com embed (`agendar.astro`)
 6. ⬜ **Contacto** — Web3Forms form + WhatsApp + socials + Google Maps (`contacto.astro`)
 7. ⬜ Deploy live to Netlify via GitHub
 
 ## ⏳ CURRENT STATUS (update this line as we go)
 
-**Home page done & committed with real photos.** Next: build the Fotos (gallery) page.
-Owner still owes: real testimonials, WhatsApp number, logo, og-image, gallery photos,
-plus Web3Forms key + Cal.com snippet for later pages.
+**Home + Fotos pages done & committed.** Next: build the Servicios page (needs the list
+of services, short descriptions, and photos in public/images/servicios/).
+Owner still owes: real testimonials, WhatsApp number, logo, og-image, plus Web3Forms key
++ Cal.com snippet for later pages.
 
 ## Account ownership
 
