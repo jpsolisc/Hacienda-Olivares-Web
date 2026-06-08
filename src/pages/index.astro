@@ -1,31 +1,283 @@
 ---
 /*
-  PÁGINA DE INICIO (provisional)
+  PÁGINA DE INICIO — Hacienda Olivares
   ------------------------------------------------------------
-  Por ahora es una versión sencilla para revisar la estructura,
-  los colores y las tipografías. En el siguiente paso la armaremos
-  a detalle (hero con foto, intro, galería, testimonios y FAQ).
+  Secciones, de arriba hacia abajo:
+    1. Hero        — imagen grande con título y botón principal.
+    2. Intro       — breve presentación del lugar + foto en marco curvo.
+    3. Galería     — algunas fotos destacadas.
+    4. Testimonios — opiniones de clientes (de ejemplo, por ahora).
+    5. Banda verde — invitación con botón (sección a todo lo ancho).
+    6. FAQ         — preguntas frecuentes (se abren al tocarlas).
+
+  📝 TODO el texto está en español y es fácil de editar.
+     Las frases marcadas con "(ejemplo)" son provisionales: cámbialas
+     por información real cuando la tengas.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ImagePlaceholder from "../components/ImagePlaceholder.astro";
+
+// Testimonios de EJEMPLO. Reemplázalos por opiniones reales de tus clientes.
+const testimonios = [
+  {
+    texto:
+      "Un lugar de ensueño. La naturaleza, la elegancia y la atención hicieron de nuestra boda un día perfecto.",
+    autor: "María y Jorge",
+    evento: "Boda · 2025",
+  },
+  {
+    texto:
+      "Cada rincón es hermoso. Nuestros invitados quedaron encantados con el jardín y los atardeceres de Xico.",
+    autor: "Ana y Luis",
+    evento: "Boda · 2025",
+  },
+  {
+    texto:
+      "Profesionalismo y calidez de principio a fin. Recomendamos Hacienda Olivares con los ojos cerrados.",
+    autor: "Familia Hernández",
+    evento: "Celebración · 2024",
+  },
+];
+
+// Preguntas frecuentes. Edita las respuestas con la información real del rancho.
+const faqs = [
+  {
+    pregunta: "¿Dónde se encuentra Hacienda Olivares?",
+    respuesta:
+      "Estamos en Xico, Veracruz, un pueblo mágico rodeado de naturaleza, a poca distancia de Xalapa.",
+  },
+  {
+    pregunta: "¿Qué tipo de eventos se pueden realizar?",
+    respuesta:
+      "Bodas, sesiones de fotos y celebraciones especiales. Escríbenos para platicar sobre tu evento.",
+  },
+  {
+    pregunta: "¿Puedo agendar una visita para conocer el lugar?",
+    respuesta:
+      "¡Por supuesto! Agenda una visita desde la página \"Agendar\" y con gusto te mostramos cada espacio.",
+  },
+  {
+    pregunta: "¿Cómo reservo una fecha?",
+    respuesta:
+      "Contáctanos por WhatsApp o a través del formulario de contacto y te guiamos en todo el proceso.",
+  },
+];
 ---
 
 <BaseLayout>
-  <section class="mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 md:py-36">
-    <p class="text-sm uppercase tracking-[0.3em] text-olive">Xico, Veracruz</p>
-    <h1 class="mt-4 text-5xl text-brown md:text-7xl">Hacienda Olivares</h1>
-    <p class="mx-auto mt-6 max-w-2xl text-lg text-ink/80">
-      Un rancho y jardín de eventos donde la elegancia se encuentra con la
-      naturaleza.
+  <!--
+    ============================================================
+    1. HERO
+    ------------------------------------------------------------
+    Sección grande de bienvenida. Por ahora el fondo es un degradado
+    verde elegante. Cuando tengas la foto principal, guárdala como
+    public/images/hero.jpg y descomenta el atributo style de abajo.
+    ============================================================
+  -->
+  <section
+    class="relative flex min-h-[85vh] items-center justify-center bg-forest bg-cover bg-center"
+    style="background-image: linear-gradient(180deg, rgba(44,53,38,0.55), rgba(44,53,38,0.75));"
+    {/* style="background-image: linear-gradient(180deg, rgba(44,53,38,0.45), rgba(44,53,38,0.65)), url('/images/hero.jpg');" */}
+  >
+    <div class="mx-auto max-w-3xl px-4 text-center text-cream sm:px-6">
+      <p class="text-sm uppercase tracking-[0.35em] text-cream/80">
+        Xico, Veracruz
+      </p>
+      <h1 class="mt-5 text-5xl text-cream md:text-7xl">
+        Donde tu historia<br />de amor cobra vida
+      </h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-cream/90">
+        Un rancho y jardín de eventos donde la elegancia se encuentra con la
+        naturaleza.
+      </p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href="/agendar"
+          class="rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
+        >
+          Agenda una visita
+        </a>
+        <a
+          href="/fotos"
+          class="rounded-full border border-cream/60 px-8 py-3 text-cream transition hover:bg-cream/10"
+        >
+          Ver fotos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ============================================================
+    2. INTRO — presentación del lugar
+    ============================================================
+  -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+    <div class="grid items-center gap-12 md:grid-cols-2">
+      <!-- Texto -->
+      <div>
+        <p class="text-sm uppercase tracking-[0.3em] text-olive">
+          Bienvenidos
+        </p>
+        <h2 class="mt-3 text-4xl text-brown md:text-5xl">
+          Un escenario natural y elegante
+        </h2>
+        <p class="mt-6 text-ink/80">
+          En Hacienda Olivares celebramos los momentos más importantes de tu
+          vida rodeados de naturaleza. Entre jardines, árboles y los atardeceres
+          de Xico, creamos el ambiente perfecto para tu boda o evento especial.
+          <span class="text-ink/50">(Texto de ejemplo: edítalo con la historia real del rancho.)</span>
+        </p>
+        <a
+          href="/servicios"
+          class="mt-7 inline-block text-olive underline-offset-4 transition hover:underline"
+        >
+          Conoce nuestros servicios →
+        </a>
+      </div>
+
+      <!-- Imagen en marco curvo (estilo arco) -->
+      <div class="mx-auto w-full max-w-sm">
+        <ImagePlaceholder
+          label="Foto del rancho"
+          class="aspect-[3/4] w-full overflow-hidden rounded-t-[140px] rounded-b-3xl shadow-sm"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ============================================================
+    3. GALERÍA destacada
+    ============================================================
+  -->
+  <section class="bg-cream-dark/40">
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
+      <div class="text-center">
+        <p class="text-sm uppercase tracking-[0.3em] text-olive">Galería</p>
+        <h2 class="mt-3 text-4xl text-brown md:text-5xl">Momentos en Olivares</h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ImagePlaceholder label="Jardín" class="aspect-[4/5] overflow-hidden rounded-2xl" />
+        <ImagePlaceholder label="Ceremonia" class="aspect-[4/5] overflow-hidden rounded-2xl" />
+        <ImagePlaceholder label="Atardecer" class="aspect-[4/5] overflow-hidden rounded-2xl" />
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="/fotos"
+          class="rounded-full border border-olive px-7 py-3 text-olive transition hover:bg-olive hover:text-cream"
+        >
+          Ver toda la galería
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ============================================================
+    4. TESTIMONIOS
+    ============================================================
+  -->
+  <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+    <div class="text-center">
+      <p class="text-sm uppercase tracking-[0.3em] text-olive">Testimonios</p>
+      <h2 class="mt-3 text-4xl text-brown md:text-5xl">Lo que dicen de nosotros</h2>
+    </div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-3">
+      {
+        testimonios.map((t) => (
+          <figure class="flex h-full flex-col rounded-2xl border border-cream-dark bg-cream p-8 shadow-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="text-olive/40"
+            >
+              <path d="M7 7h4v4c0 3-1.8 5.2-4.5 6L6 15.6C7.4 15 8 14.2 8 13H7c-1.1 0-2-.9-2-2V9c0-1.1.9-2 2-2zm9 0h4v4c0 3-1.8 5.2-4.5 6L15 15.6c1.4-.6 2-1.4 2-2.6h-1c-1.1 0-2-.9-2-2V9c0-1.1.9-2 2-2z" />
+            </svg>
+            <blockquote class="mt-4 flex-1 text-ink/80 italic">
+              “{t.texto}”
+            </blockquote>
+            <figcaption class="mt-6">
+              <p class="font-serif text-lg text-brown">{t.autor}</p>
+              <p class="text-sm text-olive">{t.evento}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-center text-xs text-ink/40">
+      (Testimonios de ejemplo — los cambiamos por opiniones reales cuando las tengas.)
     </p>
-    <a
-      href="/agendar"
-      class="mt-8 inline-block rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
-    >
-      Agenda una visita
-    </a>
-    <p class="mt-12 text-xs text-ink/40">
-      (Página de inicio en construcción — la armaremos a detalle en el siguiente
-      paso.)
-    </p>
+  </section>
+
+  <!--
+    ============================================================
+    5. BANDA VERDE — invitación con botón (a todo lo ancho)
+    ============================================================
+  -->
+  <section class="bg-forest">
+    <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <h2 class="text-4xl text-cream md:text-5xl">
+        ¿Lista para conocer Hacienda Olivares?
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-cream/80">
+        Agenda una visita sin compromiso y descubre por qué somos el lugar
+        perfecto para tu celebración.
+      </p>
+      <a
+        href="/agendar"
+        class="mt-8 inline-block rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
+      >
+        Agenda una visita
+      </a>
+    </div>
+  </section>
+
+  <!--
+    ============================================================
+    6. FAQ — preguntas frecuentes
+    ------------------------------------------------------------
+    Usamos <details>/<summary>: se abren y cierran solos al tocarlos,
+    sin necesidad de JavaScript.
+    ============================================================
+  -->
+  <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
+    <div class="text-center">
+      <p class="text-sm uppercase tracking-[0.3em] text-olive">Dudas</p>
+      <h2 class="mt-3 text-4xl text-brown md:text-5xl">Preguntas frecuentes</h2>
+    </div>
+
+    <div class="mt-12 space-y-4">
+      {
+        faqs.map((faq) => (
+          <details class="group rounded-2xl border border-cream-dark bg-cream p-6 [&_svg]:open:rotate-45">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg text-brown">
+              {faq.pregunta}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                class="shrink-0 text-olive transition-transform"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </summary>
+            <p class="mt-4 text-ink/80">{faq.respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
   </section>
 </BaseLayout>
