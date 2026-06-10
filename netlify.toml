@@ -1,0 +1,5 @@
+# Configuración de Netlify para este sitio Astro.
+# Le dice a Netlify cómo construir y publicar el sitio.
+[build]
+  command = "npm run build"   # comando que genera el sitio
+  publish = "dist"            # carpeta que Astro produce y que Netlify publica
