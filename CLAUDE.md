@@ -71,10 +71,12 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
 
 ## ⏳ CURRENT STATUS (update this line as we go)
 
-**Home + Fotos + Servicios pages done & committed.** Next: build the Agendar page — needs
-the **Cal.com embed snippet** from the owner's friend (the site manager).
-Owner still owes: real testimonials, service photos, WhatsApp number, logo, og-image,
-Web3Forms key (Contacto page), and the Cal.com snippet (Agendar page).
+**MVP pivot:** friend needs to demo the site tomorrow (2026-06-10). Logo + real WhatsApp
+number now added. Home + Fotos + Servicios are done & committed. Agendar + Contacto are
+still PLACEHOLDER pages (Cal.com snippet + Web3Forms key not yet available) — that's OK for
+the MVP. **Likely next: deploy to a live URL so the friend can show it (not localhost).**
+Owner still owes (post-MVP): real testimonials, service photos, og-image, Web3Forms key
+(Contacto), Cal.com snippet (Agendar).
 
 ## Account ownership
 
@@ -86,8 +88,10 @@ This avoids handing over passwords later.
 
 ## Pending items the owner needs to provide
 
-- 📞 **Real WhatsApp number** — currently a placeholder in `src/config.ts` (`whatsapp.number`).
-- 🖼️ **Logo image** — save as `public/images/logo.png`; then swap the text wordmark in `Logo.astro`.
+- ✅ ~~Real WhatsApp number~~ — DONE (`522287760164` in `src/config.ts`). Verify the link
+  opens the right chat; if not, try `5212287760164` (extra "1" for MX mobile).
+- ✅ ~~Logo image~~ — DONE. `logo.png` (original) + `logo-trim.png` (trimmed, used in header).
+  Header shows the image; footer uses the text wordmark (logo is brown → invisible on dark green).
 - 🖼️ **Hero photo** — save as `public/images/hero.jpg`; a commented line in `index.astro` is ready.
 - 🖼️ **Ranch photos** — for the gallery, intro, and services sections.
 - ✍️ **Real copy** — intro paragraph, testimonials, and FAQ answers are currently EXAMPLE text.
