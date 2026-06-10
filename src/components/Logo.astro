@@ -1,24 +1,37 @@
 ---
 /*
-  LOGO (marca tipográfica provisional)
+  LOGO
   ------------------------------------------------------------
-  Por ahora mostramos el nombre "HACIENDA OLIVARES" con letras
-  elegantes, porque todavía no tenemos el archivo del logo.
+  Tiene dos versiones (variantes):
 
-  👉 CUANDO TENGAS EL LOGO:
-     1. Guarda la imagen en:  public/images/logo.png
-     2. Borra el bloque <span>...</span> de abajo.
-     3. Descomenta la línea <img ... /> que está justo debajo.
+  • variant="image"  → la imagen del logo (árbol + óvalo + texto).
+                        Se usa en el ENCABEZADO, sobre el fondo crema.
+                        Archivo: public/images/logo-trim.png
+                        (es el logo recortado, sin el borde transparente;
+                         el original que subiste está en public/images/logo.png)
+
+  • variant="wordmark" → solo el nombre en letras, en color claro.
+                         Se usa en el PIE DE PÁGINA, sobre el fondo verde
+                         oscuro, donde el logo café no se vería bien.
 */
 interface Props {
-  class?: string; // permite cambiar el color del texto (ej. "text-cream" en el pie de página)
+  variant?: "image" | "wordmark";
+  class?: string;
 }
-const { class: className = "text-brown" } = Astro.props;
+const { variant = "image", class: className = "" } = Astro.props;
 ---
 
-{/* <img src="/images/logo.png" alt="Hacienda Olivares" class="h-14 w-auto" /> */}
-
-<span class={`font-serif leading-none ${className}`}>
-  <span class="block text-xl font-semibold tracking-wide md:text-2xl">HACIENDA</span>
-  <span class="block text-sm tracking-[0.35em] md:text-base">OLIVARES</span>
-</span>
+{
+  variant === "image" ? (
+    <img
+      src="/images/logo-trim.png"
+      alt="Hacienda Olivares"
+      class={`h-16 w-auto md:h-[4.5rem] ${className}`}
+    />
+  ) : (
+    <span class={`font-serif leading-none ${className}`}>
+      <span class="block text-xl font-semibold tracking-wide md:text-2xl">HACIENDA</span>
+      <span class="block text-sm tracking-[0.35em] md:text-base">OLIVARES</span>
+    </span>
+  )
+}

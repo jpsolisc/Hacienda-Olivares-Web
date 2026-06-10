@@ -62,17 +62,19 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
    will provide real ones later).
 3. ✅ **Fotos** gallery (`fotos.astro`) — DONE & committed. Auto-reads `public/images/fotos/`
    (37 photos: galeria-01..37), masonry mosaic + full-screen lightbox.
-4. 🔶 **Servicios** (`servicios.astro`) — NEXT (awaiting service list, descriptions, photos)
-5. ⬜ **Agendar** — Cal.com embed (`agendar.astro`)
+4. ✅ **Servicios** (`servicios.astro`) — DONE & committed. 3 services (Eventos, Hospedaje,
+   Eventos corporativos), alternating rows, auto-detects photos in images/servicios/.
+   Descriptions are DRAFTS owner may still refine; service photos still pending.
+5. 🔶 **Agendar** — Cal.com embed (`agendar.astro`) — NEXT (needs Cal.com snippet from owner)
 6. ⬜ **Contacto** — Web3Forms form + WhatsApp + socials + Google Maps (`contacto.astro`)
 7. ⬜ Deploy live to Netlify via GitHub
 
 ## ⏳ CURRENT STATUS (update this line as we go)
 
-**Home + Fotos pages done & committed.** Next: build the Servicios page (needs the list
-of services, short descriptions, and photos in public/images/servicios/).
-Owner still owes: real testimonials, WhatsApp number, logo, og-image, plus Web3Forms key
-+ Cal.com snippet for later pages.
+**Home + Fotos + Servicios pages done & committed.** Next: build the Agendar page — needs
+the **Cal.com embed snippet** from the owner's friend (the site manager).
+Owner still owes: real testimonials, service photos, WhatsApp number, logo, og-image,
+Web3Forms key (Contacto page), and the Cal.com snippet (Agendar page).
 
 ## Account ownership
 

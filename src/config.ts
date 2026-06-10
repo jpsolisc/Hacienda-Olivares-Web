@@ -31,10 +31,12 @@ export const site = {
   },
 
   whatsapp: {
-    // ⚠️ PENDIENTE: reemplaza esto con el número REAL de WhatsApp del rancho.
+    // Número de WhatsApp del rancho.
     // Formato: código de país + número, solo dígitos (sin +, sin espacios).
-    // Ejemplo para México (lada 228 de Xalapa): 52 + 1 + 2281234567
-    number: "5212281234567",
+    // +52 228 776 0164  ->  52 (México) + 2287760164 (10 dígitos)
+    // Nota: si al hacer clic WhatsApp no encuentra el contacto, prueba
+    //       anteponiendo un "1" después del 52 (ej. 5212287760164).
+    number: "522287760164",
     message: "Hola, me gustaría más información sobre Hacienda Olivares.",
   },
 
