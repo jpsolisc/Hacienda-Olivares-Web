@@ -15,8 +15,8 @@ export const site = {
   description:
     "Hacienda Olivares: rancho y jardín de eventos en Xico, Veracruz. Un escenario elegante y natural para bodas y celebraciones inolvidables.",
 
-  // URL pública del sitio. La actualizaremos cuando publiquemos en Netlify.
-  url: "https://hacienda-olivares.netlify.app",
+  // URL pública del sitio (en vivo en Netlify).
+  url: "https://hacienda-olivares-mx.netlify.app",
 
   location: "Xico, Veracruz, México",
 
