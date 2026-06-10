@@ -67,16 +67,18 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
    Descriptions are DRAFTS owner may still refine; service photos still pending.
 5. 🔶 **Agendar** — Cal.com embed (`agendar.astro`) — NEXT (needs Cal.com snippet from owner)
 6. ⬜ **Contacto** — Web3Forms form + WhatsApp + socials + Google Maps (`contacto.astro`)
-7. ⬜ Deploy live to Netlify via GitHub
+7. ✅ Deploy live to Netlify via GitHub — DONE. **LIVE: https://hacienda-olivares-mx.netlify.app**
+   GitHub repo: https://github.com/jpsolisc/Hacienda-Olivares-Web (auto-deploys on push to main).
 
 ## ⏳ CURRENT STATUS (update this line as we go)
 
-**MVP pivot:** friend needs to demo the site tomorrow (2026-06-10). Logo + real WhatsApp
-number now added. Home + Fotos + Servicios are done & committed. Agendar + Contacto are
-still PLACEHOLDER pages (Cal.com snippet + Web3Forms key not yet available) — that's OK for
-the MVP. **Likely next: deploy to a live URL so the friend can show it (not localhost).**
-Owner still owes (post-MVP): real testimonials, service photos, og-image, Web3Forms key
-(Contacto), Cal.com snippet (Agendar).
+**LIVE MVP deployed** at https://hacienda-olivares-mx.netlify.app (auto-deploys from GitHub
+main on every push). Home + Fotos + Servicios are complete with real photos + logo + real
+WhatsApp number. **Agendar + Contacto are still PLACEHOLDER ("Próximamente") pages** — fine
+for the MVP/pitch, but don't click into them during a demo expecting real content.
+To deploy changes later: commit + `git push origin main` → Netlify rebuilds in ~1–2 min.
+Owner still owes (post-MVP): real testimonials, og-image, Web3Forms key (Contacto page),
+Cal.com snippet (Agendar page).
 
 ## Account ownership
 
