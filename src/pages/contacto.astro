@@ -1,19 +1,383 @@
 ---
 /*
-  PÁGINA DE CONTACTO (provisional)
-  La construiremos a detalle en su propio paso: formulario (Web3Forms),
-  botón de WhatsApp, redes sociales y mapa de Google.
+  PÁGINA DE CONTACTO — Hacienda Olivares
+  ------------------------------------------------------------
+  Secciones, de arriba hacia abajo:
+    1. Encabezado
+    2. Formulario (Web3Forms) + tarjeta con datos de contacto
+    3. Banda verde con invitación final
+
+  📍 El mapa vive en su propia página: src/pages/ubicacion.astro
+
+  ⭐ PARA ACTIVAR EL FORMULARIO:
+     Ve a src/config.ts y pega tu clave en "web3formsKey".
+     Ahí mismo están las instrucciones paso a paso.
+     Mientras la clave esté vacía, el formulario aparece
+     desactivado y se invita a escribir por WhatsApp.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config";
+
+// ¿Ya tenemos la clave de Web3Forms? De eso depende si el formulario funciona.
+const formularioActivo = site.web3formsKey.trim() !== "";
+
+// Enlace de WhatsApp (mismo formato que el botón flotante).
+const whatsappUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
+  site.whatsapp.message
+)}`;
+
+// Al enviar el formulario, Web3Forms regresa a esta página con "?enviado=1"
+// para que podamos mostrar el mensaje de "¡Gracias!".
+const urlDeRegreso = `${site.url}/contacto?enviado=1`;
+
+// Opciones del menú "Tipo de evento".
+const tiposDeEvento = [
+  "Boda",
+  "XV años",
+  "Evento corporativo",
+  "Sesión de fotos",
+  "Otro",
+];
+
+// Clases que se repiten en los campos del formulario (para no escribirlas 7 veces).
+const campoClase =
+  "mt-2 w-full rounded-xl border border-cream-dark bg-cream px-4 py-3 text-ink outline-none transition focus:border-olive focus:ring-2 focus:ring-olive/20 disabled:cursor-not-allowed disabled:opacity-60";
+const etiquetaClase = "block text-sm text-brown";
 ---
 
 <BaseLayout
   title="Contacto"
-  description="Contacta a Hacienda Olivares en Xico, Veracruz. Escríbenos por WhatsApp o llena el formulario."
+  description="Contacta a Hacienda Olivares en Xico, Veracruz. Escríbenos por WhatsApp o llena el formulario y te respondemos pronto."
 >
-  <section class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6">
+  <!-- ============================================================
+       1. ENCABEZADO
+       ============================================================ -->
+  <section class="mx-auto max-w-6xl px-4 pb-6 pt-16 text-center sm:px-6 md:pt-24">
     <p class="text-sm uppercase tracking-[0.3em] text-olive">Hablemos</p>
-    <h1 class="mt-4 text-4xl text-brown md:text-5xl">Contacto</h1>
-    <p class="mt-4 text-ink/60">Próximamente</p>
+    <h1 class="mt-3 text-4xl text-brown md:text-5xl">Contacto</h1>
+    <p class="mx-auto mt-4 max-w-xl text-ink/70">
+      Cuéntanos qué celebración tienes en mente y con gusto te compartimos
+      disponibilidad, precios y todos los detalles.
+    </p>
+  </section>
+
+  <!-- ============================================================
+       2. FORMULARIO + DATOS DE CONTACTO
+       ============================================================ -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-5">
+      <!-- ---------- Formulario (ocupa 3 de 5 columnas) ---------- -->
+      <div class="lg:col-span-3">
+        <!--
+          Mensaje de "¡Gracias!" — empieza oculto y solo aparece cuando
+          la dirección del navegador trae "?enviado=1" (después de enviar).
+        -->
+        <div
+          id="mensaje-exito"
+          hidden
+          class="mb-8 rounded-2xl border border-olive/30 bg-olive/10 p-6 text-center"
+        >
+          <p class="font-serif text-2xl text-brown">¡Gracias por escribirnos!</p>
+          <p class="mt-2 text-ink/80">
+            Recibimos tu mensaje y te responderemos muy pronto. Si prefieres una
+            respuesta inmediata, escríbenos por WhatsApp.
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-cream-dark bg-cream p-6 shadow-sm sm:p-10">
+          <h2 class="text-3xl text-brown">Escríbenos</h2>
+          <p class="mt-2 text-ink/70">
+            Llena el formulario y te contactamos a la brevedad.
+          </p>
+
+          {
+            /* Aviso que solo se ve mientras falta la clave de Web3Forms.
+               Cuando la pegues en config.ts, este aviso desaparece solo. */
+            !formularioActivo && (
+              <div class="mt-6 rounded-2xl border border-brown/20 bg-brown/5 p-5">
+                <p class="text-sm text-brown">
+                  <strong>Formulario en preparación.</strong> Estamos terminando
+                  de configurar el envío de mensajes. Mientras tanto, escríbenos
+                  por WhatsApp y te atendemos de inmediato.
+                </p>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-4 inline-block rounded-full bg-olive px-6 py-2.5 text-sm text-cream transition hover:bg-olive-dark"
+                >
+                  Escríbenos por WhatsApp
+                </a>
+              </div>
+            )
+          }
+
+          <form
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            class="mt-8 space-y-5"
+          >
+            {/* Datos que Web3Forms necesita, invisibles para quien visita. */}
+            <input type="hidden" name="access_key" value={site.web3formsKey} />
+            <input
+              type="hidden"
+              name="subject"
+              value="Nuevo mensaje desde el sitio de Hacienda Olivares"
+            />
+            <input type="hidden" name="from_name" value={site.name} />
+            <input type="hidden" name="redirect" value={urlDeRegreso} />
+            {/* Trampa anti-spam: los robots la llenan, las personas no la ven. */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              class="hidden"
+              style="display:none"
+              tabindex="-1"
+              autocomplete="off"
+            />
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class={etiquetaClase} for="nombre">Nombre completo *</label>
+                <input
+                  id="nombre"
+                  type="text"
+                  name="nombre"
+                  required
+                  disabled={!formularioActivo}
+                  placeholder="Tu nombre"
+                  class={campoClase}
+                />
+              </div>
+
+              <div>
+                <label class={etiquetaClase} for="telefono">
+                  Teléfono / WhatsApp *
+                </label>
+                <input
+                  id="telefono"
+                  type="tel"
+                  name="telefono"
+                  required
+                  disabled={!formularioActivo}
+                  placeholder="228 123 4567"
+                  class={campoClase}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class={etiquetaClase} for="correo">Correo electrónico *</label>
+              <input
+                id="correo"
+                type="email"
+                name="correo"
+                required
+                disabled={!formularioActivo}
+                placeholder="tucorreo@ejemplo.com"
+                class={campoClase}
+              />
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-3">
+              <div>
+                <label class={etiquetaClase} for="tipo">Tipo de evento</label>
+                <select
+                  id="tipo"
+                  name="tipo_de_evento"
+                  disabled={!formularioActivo}
+                  class={campoClase}
+                >
+                  {tiposDeEvento.map((tipo) => <option value={tipo}>{tipo}</option>)}
+                </select>
+              </div>
+
+              <div>
+                <label class={etiquetaClase} for="fecha">Fecha tentativa</label>
+                <input
+                  id="fecha"
+                  type="date"
+                  name="fecha_tentativa"
+                  disabled={!formularioActivo}
+                  class={campoClase}
+                />
+              </div>
+
+              <div>
+                <label class={etiquetaClase} for="invitados">N.º de invitados</label>
+                <input
+                  id="invitados"
+                  type="number"
+                  name="numero_de_invitados"
+                  min="1"
+                  disabled={!formularioActivo}
+                  placeholder="150"
+                  class={campoClase}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class={etiquetaClase} for="mensaje">Mensaje</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="5"
+                disabled={!formularioActivo}
+                placeholder="Cuéntanos sobre tu evento: qué imaginas, qué dudas tienes…"
+                class={campoClase}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={!formularioActivo}
+              class="w-full rounded-full bg-olive px-8 py-3.5 text-cream transition hover:bg-olive-dark disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            >
+              Enviar mensaje
+            </button>
+
+            <p class="text-xs text-ink/50">
+              Al enviar, tus datos llegan directamente a nuestro correo. No los
+              compartimos con nadie más.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- ---------- Tarjeta con datos de contacto (2 de 5 columnas) ---------- -->
+      <div class="lg:col-span-2">
+        <div class="rounded-3xl bg-forest p-8 text-cream sm:p-10">
+          <h2 class="text-3xl text-cream">Datos de contacto</h2>
+          <p class="mt-3 text-cream/70">
+            Estamos para resolver cualquier duda sobre tu celebración.
+          </p>
+
+          <div class="mt-8 space-y-7">
+            <!-- WhatsApp -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-cream/50">
+                WhatsApp
+              </p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener"
+                class="mt-1 inline-block text-lg text-cream underline-offset-4 transition hover:underline"
+              >
+                {site.whatsapp.display}
+              </a>
+            </div>
+
+            <!-- Correo (solo aparece si lo llenaste en config.ts) -->
+            {
+              site.email && (
+                <div>
+                  <p class="text-xs uppercase tracking-[0.25em] text-cream/50">
+                    Correo
+                  </p>
+                  <a
+                    href={`mailto:${site.email}`}
+                    class="mt-1 inline-block text-lg text-cream underline-offset-4 transition hover:underline"
+                  >
+                    {site.email}
+                  </a>
+                </div>
+              )
+            }
+
+            <!-- Ubicación -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-cream/50">
+                Ubicación
+              </p>
+              <p class="mt-1 text-lg text-cream">{site.address}</p>
+              <a
+                href="/ubicacion"
+                class="mt-1 inline-block text-sm text-cream/70 underline-offset-4 transition hover:underline"
+              >
+                Ver mapa y cómo llegar →
+              </a>
+            </div>
+
+            <!-- Redes sociales -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-cream/50">
+                Síguenos
+              </p>
+              <div class="mt-3 flex gap-3">
+                <a
+                  href={site.social.facebook}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Facebook de Hacienda Olivares"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 transition hover:bg-cream/10"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
+                  </svg>
+                </a>
+                <a
+                  href={site.social.instagram}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Instagram de Hacienda Olivares"
+                  class="flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 transition hover:bg-cream/10"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón grande de WhatsApp -->
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener"
+            class="mt-9 block rounded-full bg-olive px-6 py-3.5 text-center text-cream transition hover:bg-olive-dark"
+          >
+            Escríbenos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. BANDA VERDE — invitación final
+       ============================================================ -->
+  <section class="bg-forest">
+    <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <h2 class="text-4xl text-cream md:text-5xl">¿Prefieres conocerlo en persona?</h2>
+      <p class="mx-auto mt-5 max-w-xl text-cream/80">
+        Agenda una visita sin compromiso y recorre con nosotros cada rincón del
+        rancho.
+      </p>
+      <a
+        href="/agendar"
+        class="mt-8 inline-block rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
+      >
+        Agenda una visita
+      </a>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  /*
+    Muestra el mensaje de "¡Gracias!" cuando la persona regresa
+    después de enviar el formulario (la dirección trae "?enviado=1").
+    También sube la vista hasta el mensaje para que se vea de inmediato.
+  */
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("enviado") === "1") {
+    const aviso = document.getElementById("mensaje-exito");
+    if (aviso) {
+      aviso.hidden = false;
+      aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+</script>

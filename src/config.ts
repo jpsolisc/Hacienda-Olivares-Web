@@ -37,11 +37,47 @@ export const site = {
     // Nota: si al hacer clic WhatsApp no encuentra el contacto, prueba
     //       anteponiendo un "1" después del 52 (ej. 5212287760164).
     number: "522287760164",
+
+    // El mismo número, pero "bonito", como se muestra en la página de Contacto.
+    display: "+52 228 776 0164",
+
     message: "Hola, me gustaría más información sobre Hacienda Olivares.",
   },
 
-  // Correo de contacto (opcional, lo usaremos en la página de Contacto).
+  // Correo de contacto (opcional). Si lo dejas vacío, no aparece en la página.
   email: "",
+
+  // Dirección para mostrar en la página de Contacto (opcional).
+  address: "Xico, Veracruz, México",
+
+  /*
+    ⭐ CLAVE DE WEB3FORMS (formulario de contacto)
+    ------------------------------------------------------------
+    Web3Forms es el servicio gratuito que envía a tu correo lo que
+    la gente escribe en el formulario de la página de Contacto.
+
+    CÓMO OBTENERLA (5 minutos, gratis):
+      1. Entra a https://web3forms.com
+      2. Escribe el correo donde quieres RECIBIR los mensajes.
+      3. Te llega un correo con una "Access Key" (se ve así:
+         "a1b2c3d4-e5f6-7890-abcd-ef1234567890").
+      4. Pégala aquí abajo, entre las comillas.
+
+    Mientras esté vacía, el formulario se muestra desactivado y la
+    página invita a escribir por WhatsApp. No se rompe nada.
+  */
+  web3formsKey: "",
+
+  /*
+    MAPA DE GOOGLE (página de Contacto)
+    ------------------------------------------------------------
+    Por ahora buscamos el rancho por su nombre. Si el mapa no cae en
+    el punto exacto, abre Google Maps, busca la ubicación real del
+    rancho, y copia aquí lo que aparece en la barra de direcciones
+    después de "?q=" — o simplemente pega las coordenadas,
+    por ejemplo: "19.4245,-97.0021".
+  */
+  mapsQuery: "Hacienda Olivares, Xico, Veracruz, México",
 };
 
 // Enlaces del menú de navegación (encabezado y pie de página).
@@ -49,6 +85,7 @@ export const navLinks = [
   { href: "/", label: "Inicio" },
   { href: "/fotos", label: "Fotos" },
   { href: "/servicios", label: "Servicios" },
+  { href: "/ubicacion", label: "Ubicación" },
   { href: "/agendar", label: "Agendar" },
   { href: "/contacto", label: "Contacto" },
 ];

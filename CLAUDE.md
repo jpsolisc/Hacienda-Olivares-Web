@@ -44,7 +44,7 @@ src/
   styles/global.css          # Tailwind import + brand theme (colors + fonts)
   layouts/BaseLayout.astro   # shared <head> (SEO/OG), fonts, Header, Footer, WhatsApp button
   components/                # Logo, Header, Footer, WhatsAppButton, ImagePlaceholder
-  pages/                     # index, fotos, servicios, agendar, contacto
+  pages/                     # index, fotos, servicios, ubicacion, agendar, contacto
 public/images/               # drop logo.png, og-image.jpg, and photos here
 ```
 
@@ -53,6 +53,13 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
 - Start dev server: `npm run dev`  → open http://localhost:4321/
 - Build for production: `npm run build`
 - Git is initialized; each approved page is committed (rollback points).
+
+## ⭐ What `src/config.ts` controls
+
+Everything the owner is likely to change lives in this one file:
+`name`, `description`, `url`, `location`, `address`, `ogImage`, `social`,
+`whatsapp.number` + `whatsapp.display`, `email`, **`web3formsKey`**,
+**`mapsQuery`**, and `navLinks`. Each has a Spanish comment explaining it.
 
 ## Build order (one page at a time, pause for review after each)
 
@@ -65,20 +72,42 @@ public/images/               # drop logo.png, og-image.jpg, and photos here
 4. ✅ **Servicios** (`servicios.astro`) — DONE & committed. 3 services (Eventos, Hospedaje,
    Eventos corporativos), alternating rows, auto-detects photos in images/servicios/.
    Descriptions are DRAFTS owner may still refine; service photos still pending.
-5. 🔶 **Agendar** — Cal.com embed (`agendar.astro`) — NEXT (needs Cal.com snippet from owner)
-6. ⬜ **Contacto** — Web3Forms form + WhatsApp + socials + Google Maps (`contacto.astro`)
-7. ✅ Deploy live to Netlify via GitHub — DONE. **LIVE: https://hacienda-olivares-mx.netlify.app**
+5. ✅ **Contacto** (`contacto.astro`) — BUILT. Lead-capture form (nombre, teléfono,
+   correo, tipo de evento, fecha tentativa, n.º de invitados, mensaje) + anti-spam
+   honeypot, green contact card (WhatsApp / correo / ubicación / redes), success
+   banner via `?enviado=1`. **Form is gated on `web3formsKey` — see below.**
+6. ✅ **Ubicación** (`ubicacion.astro`) — BUILT. Google Maps embed (no API key needed),
+   address card with "Abrir en Google Maps" + "Abrir en Waze" buttons, green band.
+   Split out of Contacto at the owner's request so the map has its own page.
+7. 🔶 **Agendar** — Cal.com embed (`agendar.astro`) — **NEXT.** Still the
+   "Próximamente" placeholder; needs the Cal.com link from the friend.
+8. ✅ Deploy live to Netlify via GitHub — DONE. **LIVE: https://hacienda-olivares-mx.netlify.app**
    GitHub repo: https://github.com/jpsolisc/Hacienda-Olivares-Web (auto-deploys on push to main).
 
 ## ⏳ CURRENT STATUS (update this line as we go)
 
-**LIVE MVP deployed** at https://hacienda-olivares-mx.netlify.app (auto-deploys from GitHub
-main on every push). Home + Fotos + Servicios are complete with real photos + logo + real
-WhatsApp number. **Agendar + Contacto are still PLACEHOLDER ("Próximamente") pages** — fine
-for the MVP/pitch, but don't click into them during a demo expecting real content.
-To deploy changes later: commit + `git push origin main` → Netlify rebuilds in ~1–2 min.
-Owner still owes (post-MVP): real testimonials, og-image, Web3Forms key (Contacto page),
-Cal.com snippet (Agendar page).
+**Live at https://hacienda-olivares-mx.netlify.app** (auto-deploys from GitHub main on
+every push). Inicio + Fotos + Servicios + Contacto + Ubicación are all built.
+**Only Agendar is still a "Próximamente" placeholder.**
+
+**Waiting on the friend (tomorrow):** Web3Forms access key + Cal.com event link.
+Optional extras requested at the same time: contact email to display, and the ranch's
+exact Google Maps location/coordinates to fix the map pin.
+
+**The moment the keys arrive — this is the whole remaining job:**
+1. Paste the key into `web3formsKey` in `src/config.ts` → the Contacto form
+   un-greys itself automatically. No other edits needed anywhere.
+2. Build `agendar.astro` with the Cal.com embed (only page still to write).
+3. If they send coordinates, update `mapsQuery` in `src/config.ts`.
+4. Mobile check on all 6 pages, then commit + `git push origin main`
+   → Netlify rebuilds in ~1–2 min.
+
+### How the Web3Forms gating works (important)
+
+`contacto.astro` reads `site.web3formsKey`. While it's an empty string the page shows a
+polite "Formulario en preparación" notice with a WhatsApp button, and every field +
+the submit button render `disabled`. Pasting a real key makes the notice disappear and
+enables the form — the conditional is already written, so **no code changes are needed.**
 
 ## Account ownership
 
@@ -94,11 +123,20 @@ This avoids handing over passwords later.
   opens the right chat; if not, try `5212287760164` (extra "1" for MX mobile).
 - ✅ ~~Logo image~~ — DONE. `logo.png` (original) + `logo-trim.png` (trimmed, used in header).
   Header shows the image; footer uses the text wordmark (logo is brown → invisible on dark green).
-- 🖼️ **Hero photo** — save as `public/images/hero.jpg`; a commented line in `index.astro` is ready.
-- 🖼️ **Ranch photos** — for the gallery, intro, and services sections.
-- ✍️ **Real copy** — intro paragraph, testimonials, and FAQ answers are currently EXAMPLE text.
-- 🔑 **Web3Forms access key** (for contact page) and **Cal.com embed snippet** (for agendar page).
-- 🖼️ **og-image.jpg** (1200×630) — share preview image for WhatsApp/Instagram.
+- ✅ ~~Hero photo~~ — DONE (`public/images/inicio/hero.jpg`).
+- ✅ ~~Ranch photos~~ — DONE. 37 gallery photos + inicio + servicios photos are all wired in.
+- 🔑 **Web3Forms access key** → paste into `web3formsKey` in `src/config.ts`.
+- 🔑 **Cal.com event link** (e.g. `cal.com/hacienda-olivares/visita`) → for `agendar.astro`.
+  The plain link is enough; the full "Inline Embed" snippet also works.
+- ✍️ **Real testimonials** — `index.astro` still shows 3 EXAMPLE quotes.
+- ✍️ **Real FAQ answers** — `index.astro` FAQ answers are still EXAMPLE text.
+- 📧 **Contact email** (optional) → `email` in `src/config.ts`. The "Correo" row on the
+  Contacto card is hidden while it's empty, so nothing looks broken.
+- 📍 **Exact ranch coordinates** (optional) → `mapsQuery` in `src/config.ts`. Right now the
+  map searches by name ("Hacienda Olivares, Xico, Veracruz") and may not land precisely.
+- 🖼️ **og-image.jpg** (1200×630) — share preview image for WhatsApp/Instagram. `config.ts`
+  already points at `/images/og-image.jpg`, but **the file doesn't exist yet**, so shared
+  links currently have no preview image.
 
 ## Notes / conventions
 
@@ -106,3 +144,11 @@ This avoids handing over passwords later.
 - Image slots use `ImagePlaceholder.astro` until real photos arrive (easy to swap to `<img>`).
 - FAQ uses native `<details>`/`<summary>` (no JS needed).
 - Everything must stay on **free tiers**.
+- **Header breakpoint:** with 6 nav links + the "Agenda una visita" button, the desktop nav
+  no longer fits on tablets, so `Header.astro` switches to the ☰ menu below `lg` (1024px)
+  instead of `md`. Adding a 7th link will need another look.
+- The Google Maps embed uses `https://www.google.com/maps?q=...&output=embed`, which needs
+  **no API key and no Google account** — deliberate, to stay free and simple.
+- Never invent factual copy (driving times, amenities, parking). A "Cómo llegar /
+  Indicaciones" section was written with plausible-sounding but unverified directions and
+  was removed for that reason. Leave such content to the owner.
