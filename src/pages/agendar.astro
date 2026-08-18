@@ -1,18 +1,179 @@
 ---
 /*
-  PÁGINA DE AGENDAR (provisional)
-  Aquí insertaremos el widget de reservas de Cal.com cuando tengamos el código.
+  PÁGINA DE AGENDAR — Hacienda Olivares
+  ------------------------------------------------------------
+  Secciones, de arriba hacia abajo:
+    1. Encabezado
+    2. Calendario de Cal.com (o aviso si aún no hay enlace)
+    3. Banda verde con otras formas de contacto
+
+  ⭐ EL CALENDARIO se controla desde src/config.ts ("calLink").
+     Si algún día cambia el tipo de cita en Cal.com, solo hay que
+     actualizar ese enlace ahí. Aquí no se toca nada.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config";
+
+// ¿Ya tenemos el enlace de Cal.com? Si no, mostramos un aviso amable
+// en vez del calendario (igual que hace el formulario de Contacto).
+const agendaActiva = site.calLink.trim() !== "";
+
+// Enlace completo, para abrir el calendario en una pestaña nueva.
+const calUrl = `https://cal.com/${site.calLink}`;
+
+// Enlace de WhatsApp (misma construcción que en el resto del sitio).
+const whatsappUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
+  site.whatsapp.message
+)}`;
 ---
 
 <BaseLayout
   title="Agendar"
-  description="Agenda una visita o una llamada con Hacienda Olivares en Xico, Veracruz."
+  description="Agenda una visita a Hacienda Olivares en Xico, Veracruz. Elige el día y la hora que mejor te acomoden."
 >
-  <section class="mx-auto max-w-6xl px-4 py-24 text-center sm:px-6">
+  <!-- ============================================================
+       1. ENCABEZADO
+       ============================================================ -->
+  <section class="mx-auto max-w-6xl px-4 pb-6 pt-16 text-center sm:px-6 md:pt-24">
     <p class="text-sm uppercase tracking-[0.3em] text-olive">Reserva</p>
-    <h1 class="mt-4 text-4xl text-brown md:text-5xl">Agenda una visita</h1>
-    <p class="mt-4 text-ink/60">Próximamente</p>
+    <h1 class="mt-3 text-4xl text-brown md:text-5xl">Agenda una visita</h1>
+    <p class="mx-auto mt-4 max-w-xl text-ink/70">
+      Conoce el rancho en persona y resolvamos juntos todas tus dudas. Elige en
+      el calendario el día y la hora que mejor te acomoden.
+    </p>
   </section>
+
+  <!-- ============================================================
+       2. CALENDARIO DE CAL.COM
+       ============================================================ -->
+  <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    {
+      agendaActiva ? (
+        <>
+          {/* Aquí adentro Cal.com dibuja el calendario. */}
+          <div class="overflow-hidden rounded-3xl border border-cream-dark bg-cream p-2 shadow-sm sm:p-4">
+            <div id="cal-inline" style="width:100%;min-height:640px;overflow:auto" />
+          </div>
+
+          {/* Plan B: si el calendario no carga, este enlace siempre funciona. */}
+          <p class="mt-6 text-center text-sm text-ink/60">
+            ¿No ves el calendario?{" "}
+            <a
+              href={calUrl}
+              target="_blank"
+              rel="noopener"
+              class="text-olive underline underline-offset-4 transition hover:text-olive-dark"
+            >
+              Ábrelo en una pestaña nueva
+            </a>
+            .
+          </p>
+        </>
+      ) : (
+        /* Todavía no hay enlace de Cal.com: avisamos con calma. */
+        <div class="rounded-3xl border border-cream-dark bg-cream p-8 text-center shadow-sm sm:p-10">
+          <p class="font-serif text-2xl text-brown">Agenda en preparación</p>
+          <p class="mx-auto mt-3 max-w-md text-ink/70">
+            Estamos terminando de configurar el calendario en línea. Mientras
+            tanto, escríbenos por WhatsApp y con gusto apartamos tu visita.
+          </p>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener"
+            class="mt-6 inline-block rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
+          >
+            Escribir por WhatsApp
+          </a>
+        </div>
+      )
+    }
+  </section>
+
+  <!-- ============================================================
+       3. BANDA VERDE — otras formas de contacto
+       ============================================================ -->
+  <section class="bg-forest">
+    <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <h2 class="text-4xl text-cream md:text-5xl">¿Prefieres escribirnos?</h2>
+      <p class="mx-auto mt-5 max-w-xl text-cream/80">
+        Cuéntanos qué tienes en mente y te respondemos con la información de tu
+        evento.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener"
+          class="rounded-full bg-olive px-8 py-3 text-cream transition hover:bg-olive-dark"
+        >
+          Escribir por WhatsApp
+        </a>
+        <a
+          href="/contacto"
+          class="rounded-full border border-cream/40 px-8 py-3 text-cream transition hover:bg-cream hover:text-forest"
+        >
+          Enviar un mensaje
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {
+    /*
+      CÓDIGO DE CAL.COM (embed en línea)
+      ------------------------------------------------------------
+      Este es el fragmento oficial de Cal.com. Descarga su script y
+      dibuja el calendario dentro del div con id "cal-inline".
+      "define:vars" le pasa el enlace que está en src/config.ts,
+      para no repetirlo aquí.
+    */
+  }
+  {
+    agendaActiva && (
+      <script is:inline define:vars={{ calLink: site.calLink }}>
+        (function (C, A, L) {
+          let p = function (a, ar) { a.q.push(ar); };
+          let d = C.document;
+          C.Cal = C.Cal || function () {
+            let cal = C.Cal;
+            let ar = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              d.head.appendChild(d.createElement("script")).src = A;
+              cal.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api = function () { p(api, arguments); };
+              const namespace = ar[1];
+              api.q = api.q || [];
+              if (typeof namespace === "string") {
+                cal.ns[namespace] = cal.ns[namespace] || api;
+                p(cal.ns[namespace], ar);
+                p(cal, ["initNamespace", namespace]);
+              } else p(cal, ar);
+              return;
+            }
+            p(cal, ar);
+          };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
+
+        Cal("init", { origin: "https://cal.com" });
+
+        Cal("inline", {
+          elementOrSelector: "#cal-inline",
+          calLink: calLink,
+          config: { layout: "month_view" },
+        });
+
+        // Colores del calendario para que combine con la marca (verde olivo).
+        Cal("ui", {
+          hideEventTypeDetails: false,
+          layout: "month_view",
+          cssVarsPerTheme: { light: { "cal-brand": "#7E8259" } },
+        });
+      </script>
+    )
+  }
 </BaseLayout>

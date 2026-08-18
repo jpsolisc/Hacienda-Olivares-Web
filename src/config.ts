@@ -78,6 +78,23 @@ export const site = {
     por ejemplo: "19.4245,-97.0021".
   */
   mapsQuery: "Hacienda Olivares, Xico, Veracruz, México",
+
+  /*
+    ⭐ ENLACE DE CAL.COM (página de Agendar)
+    ------------------------------------------------------------
+    Cal.com es el servicio gratuito donde la gente elige el día y la
+    hora para visitar el rancho. Aquí va SOLO la parte final del
+    enlace: lo que viene DESPUÉS de "cal.com/".
+
+    Ejemplo — si tu enlace completo es:
+        https://cal.com/haciendaolivares/reunion-de-hacienda
+    aquí se escribe únicamente:
+        "haciendaolivares/reunion-de-hacienda"
+
+    Mientras esté vacío, la página de Agendar muestra un aviso
+    amable e invita a escribir por WhatsApp. No se rompe nada.
+  */
+  calLink: "haciendaolivares/reunion-de-hacienda",
 };
 
 // Enlaces del menú de navegación (encabezado y pie de página).
