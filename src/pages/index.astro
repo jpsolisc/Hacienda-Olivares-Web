@@ -159,27 +159,30 @@ const faqs = [
         <h2 class="mt-3 text-4xl text-brown md:text-5xl">Momentos en Olivares</h2>
       </div>
 
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* 3 columnas SIEMPRE, también en celular (por eso "grid-cols-3" va
+          sin prefijo). En pantallas chicas usamos menos separación para que
+          las fotos se vean lo más grandes posible. */}
+      <div class="mt-12 grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
         <img
           src="/images/inicio/jardin.jpg"
           alt="Jardín de Hacienda Olivares"
           loading="lazy"
           decoding="async"
-          class="aspect-[4/5] w-full rounded-2xl object-cover"
+          class="aspect-[4/5] w-full rounded-lg object-cover sm:rounded-2xl"
         />
         <img
           src="/images/inicio/ceremonia.jpg"
           alt="Espacio para ceremonias en Hacienda Olivares"
           loading="lazy"
           decoding="async"
-          class="aspect-[4/5] w-full rounded-2xl object-cover"
+          class="aspect-[4/5] w-full rounded-lg object-cover sm:rounded-2xl"
         />
         <img
           src="/images/inicio/atardecer.jpg"
           alt="Atardecer en Hacienda Olivares"
           loading="lazy"
           decoding="async"
-          class="aspect-[4/5] w-full rounded-2xl object-cover"
+          class="aspect-[4/5] w-full rounded-lg object-cover sm:rounded-2xl"
         />
       </div>
 
