@@ -17,7 +17,7 @@ move **one page at a time**, and pause for review after each page.
 - **Tailwind CSS v4** via `@tailwindcss/vite` (config is CSS-based in `src/styles/global.css`).
 - **Fonts (Google):** Cormorant Garamond (headings, `font-serif`) + Inter (body, `font-sans`).
 - **Booking:** Cal.com **embed** widget on `/agendar` — DONE, link is in `config.ts` (`calLink`).
-- **Contact form:** **Web3Forms** (owner will provide an access key) → goes on `/contacto`.
+- **Contact form:** **Web3Forms** on `/contacto` — DONE, key is in `config.ts` (`web3formsKey`).
 - **Hosting:** **Netlify** (free tier), free `*.netlify.app` subdomain for now.
   Currently in JP's Netlify account → **moves to the client's own account at handover**
   (see "Handover roadmap" below).
@@ -95,20 +95,23 @@ Everything the owner is likely to change lives in this one file:
 every push). **All 6 pages are now built** — Inicio, Fotos, Servicios, Ubicación,
 Agendar, Contacto. No placeholder pages remain.
 
-**Still waiting on the friend:** ONE item — the **Web3Forms access key**.
-Optional extra requested at the same time: contact email to display.
+**Nothing is blocking launch any more.** Both keys are in: Cal.com (2026-08-18) and
+Web3Forms (2026-08-25). Remaining items are all OPTIONAL polish — see the pending list.
 ✅ Cal.com link RECEIVED 2026-08-18 and wired in (`haciendaolivares/reunion-de-hacienda`).
 📍 **Map location is CONFIRMED CORRECT** (owner verified 2026-08-13) — the name-based
 `mapsQuery` lands on the right spot, so no coordinates are needed. Don't change it.
 
-**The whole remaining job:**
-1. Paste the Web3Forms key into `web3formsKey` in `src/config.ts` → the Contacto form
-   un-greys itself automatically. No other edits needed anywhere.
-2. Mobile check on all 6 pages (Agendar's calendar especially — Cal.com embeds are the
-   most likely thing to feel cramped on a phone).
-3. Commit + `git push origin main` → Netlify rebuilds in ~1–2 min.
+**Optional polish left (none of it blocks anything):** real testimonials, real FAQ
+answers, `og-image.jpg`, and the display `email` in `config.ts`.
 
-After that, the site is done → move to the **Handover roadmap** below.
+Then → move to the **Handover roadmap** below.
+
+### ⚠️ Web3Forms + custom domain (easy to forget)
+
+The friend registered **https://hacienda-olivares-mx.netlify.app** as the site URL when
+creating the form. If that field is an enforced domain allowlist, moving to a custom
+domain later will **silently break the form** until the URL is updated in his Web3Forms
+dashboard. Add it to the domain-migration checklist. Free tier is 250 submissions/month.
 
 ### How the "empty key" gating works (important)
 
@@ -205,7 +208,8 @@ Domain (~$10–15/yr) and business email are client-paid pass-throughs.
   Header shows the image; footer uses the text wordmark (logo is brown → invisible on dark green).
 - ✅ ~~Hero photo~~ — DONE (`public/images/inicio/hero.jpg`).
 - ✅ ~~Ranch photos~~ — DONE. 37 gallery photos + inicio + servicios photos are all wired in.
-- 🔑 **Web3Forms access key** → paste into `web3formsKey` in `src/config.ts`.
+- ✅ ~~Web3Forms access key~~ — DONE (2026-08-25). Key is in `web3formsKey`; the form on
+  `/contacto` is live. Notifications go to the friend's inbox (his own Web3Forms account).
 - ✅ ~~Cal.com event link~~ — DONE (2026-08-18). `calLink` in `src/config.ts` is
   `"haciendaolivares/reunion-de-hacienda"` (everything after `cal.com/`, no full URL).
 - ✍️ **Real testimonials** — `index.astro` still shows 3 EXAMPLE quotes.

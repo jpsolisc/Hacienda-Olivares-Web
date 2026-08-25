@@ -51,6 +51,13 @@ export const site = {
   address: "Xico, Veracruz, México",
 
   /*
+    ⚠️ NO SE USA POR AHORA (decidido 2026-08-25)
+    ------------------------------------------------------------
+    El formulario de Contacto ya NO manda correos: ahora abre
+    WhatsApp con el mensaje listo. Esta clave se queda guardada
+    por si algún día se quiere volver a activar el envío por
+    correo, pero hoy no la lee ninguna página.
+
     ⭐ CLAVE DE WEB3FORMS (formulario de contacto)
     ------------------------------------------------------------
     Web3Forms es el servicio gratuito que envía a tu correo lo que
@@ -66,7 +73,7 @@ export const site = {
     Mientras esté vacía, el formulario se muestra desactivado y la
     página invita a escribir por WhatsApp. No se rompe nada.
   */
-  web3formsKey: "",
+  web3formsKey: "d2f2df36-72c3-45d0-96be-eea10ba1e088",
 
   /*
     MAPA DE GOOGLE (página de Contacto)

@@ -4,31 +4,27 @@
   ------------------------------------------------------------
   Secciones, de arriba hacia abajo:
     1. Encabezado
-    2. Formulario (Web3Forms) + tarjeta con datos de contacto
+    2. Formulario (se envía por WhatsApp) + tarjeta con datos de contacto
     3. Banda verde con invitación final
 
   📍 El mapa vive en su propia página: src/pages/ubicacion.astro
 
-  ⭐ PARA ACTIVAR EL FORMULARIO:
-     Ve a src/config.ts y pega tu clave en "web3formsKey".
-     Ahí mismo están las instrucciones paso a paso.
-     Mientras la clave esté vacía, el formulario aparece
-     desactivado y se invita a escribir por WhatsApp.
+  ⭐ A DÓNDE VAN LOS MENSAJES:
+     Este formulario NO manda correos. Al presionar "Enviar por WhatsApp"
+     se arma un mensaje con lo que la persona escribió y se abre WhatsApp
+     con todo listo; ella solo presiona enviar y el mensaje llega al
+     celular del rancho.
+
+     El número sale de "whatsapp.number" en src/config.ts.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../config";
 
-// ¿Ya tenemos la clave de Web3Forms? De eso depende si el formulario funciona.
-const formularioActivo = site.web3formsKey.trim() !== "";
-
-// Enlace de WhatsApp (mismo formato que el botón flotante).
+// Enlace de WhatsApp "sencillo" (mismo formato que el botón flotante).
+// Se usa en la tarjeta verde de la derecha, sin datos del formulario.
 const whatsappUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
   site.whatsapp.message
 )}`;
-
-// Al enviar el formulario, Web3Forms regresa a esta página con "?enviado=1"
-// para que podamos mostrar el mensaje de "¡Gracias!".
-const urlDeRegreso = `${site.url}/contacto?enviado=1`;
 
 // Opciones del menú "Tipo de evento".
 const tiposDeEvento = [
@@ -69,72 +65,31 @@ const etiquetaClase = "block text-sm text-brown";
       <!-- ---------- Formulario (ocupa 3 de 5 columnas) ---------- -->
       <div class="lg:col-span-3">
         <!--
-          Mensaje de "¡Gracias!" — empieza oculto y solo aparece cuando
-          la dirección del navegador trae "?enviado=1" (después de enviar).
+          Aviso "¡Ya casi!" — empieza oculto y aparece justo después de
+          presionar el botón, para recordarle a la persona que todavía
+          tiene que presionar ENVIAR dentro de WhatsApp.
         -->
         <div
           id="mensaje-exito"
           hidden
           class="mb-8 rounded-2xl border border-olive/30 bg-olive/10 p-6 text-center"
         >
-          <p class="font-serif text-2xl text-brown">¡Gracias por escribirnos!</p>
+          <p class="font-serif text-2xl text-brown">¡Ya casi!</p>
           <p class="mt-2 text-ink/80">
-            Recibimos tu mensaje y te responderemos muy pronto. Si prefieres una
-            respuesta inmediata, escríbenos por WhatsApp.
+            Abrimos WhatsApp con tu mensaje ya escrito. Solo falta que
+            presiones <strong>enviar</strong> ahí para que nos llegue.
           </p>
         </div>
 
         <div class="rounded-3xl border border-cream-dark bg-cream p-6 shadow-sm sm:p-10">
           <h2 class="text-3xl text-brown">Escríbenos</h2>
           <p class="mt-2 text-ink/70">
-            Llena el formulario y te contactamos a la brevedad.
+            Llena tus datos y se abrirá WhatsApp con el mensaje listo para
+            enviar.
           </p>
 
-          {
-            /* Aviso que solo se ve mientras falta la clave de Web3Forms.
-               Cuando la pegues en config.ts, este aviso desaparece solo. */
-            !formularioActivo && (
-              <div class="mt-6 rounded-2xl border border-brown/20 bg-brown/5 p-5">
-                <p class="text-sm text-brown">
-                  <strong>Formulario en preparación.</strong> Estamos terminando
-                  de configurar el envío de mensajes. Mientras tanto, escríbenos
-                  por WhatsApp y te atendemos de inmediato.
-                </p>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener"
-                  class="mt-4 inline-block rounded-full bg-olive px-6 py-2.5 text-sm text-cream transition hover:bg-olive-dark"
-                >
-                  Escríbenos por WhatsApp
-                </a>
-              </div>
-            )
-          }
-
-          <form
-            action="https://api.web3forms.com/submit"
-            method="POST"
-            class="mt-8 space-y-5"
-          >
-            {/* Datos que Web3Forms necesita, invisibles para quien visita. */}
-            <input type="hidden" name="access_key" value={site.web3formsKey} />
-            <input
-              type="hidden"
-              name="subject"
-              value="Nuevo mensaje desde el sitio de Hacienda Olivares"
-            />
-            <input type="hidden" name="from_name" value={site.name} />
-            <input type="hidden" name="redirect" value={urlDeRegreso} />
-            {/* Trampa anti-spam: los robots la llenan, las personas no la ven. */}
-            <input
-              type="checkbox"
-              name="botcheck"
-              class="hidden"
-              style="display:none"
-              tabindex="-1"
-              autocomplete="off"
-            />
+          {/* El envío lo maneja el <script> del final de este archivo. */}
+          <form id="form-whatsapp" class="mt-8 space-y-5">
 
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
@@ -144,7 +99,6 @@ const etiquetaClase = "block text-sm text-brown";
                   type="text"
                   name="nombre"
                   required
-                  disabled={!formularioActivo}
                   placeholder="Tu nombre"
                   class={campoClase}
                 />
@@ -159,7 +113,6 @@ const etiquetaClase = "block text-sm text-brown";
                   type="tel"
                   name="telefono"
                   required
-                  disabled={!formularioActivo}
                   placeholder="228 123 4567"
                   class={campoClase}
                 />
@@ -173,7 +126,6 @@ const etiquetaClase = "block text-sm text-brown";
                 type="email"
                 name="correo"
                 required
-                disabled={!formularioActivo}
                 placeholder="tucorreo@ejemplo.com"
                 class={campoClase}
               />
@@ -185,7 +137,6 @@ const etiquetaClase = "block text-sm text-brown";
                 <select
                   id="tipo"
                   name="tipo_de_evento"
-                  disabled={!formularioActivo}
                   class={campoClase}
                 >
                   {tiposDeEvento.map((tipo) => <option value={tipo}>{tipo}</option>)}
@@ -198,7 +149,6 @@ const etiquetaClase = "block text-sm text-brown";
                   id="fecha"
                   type="date"
                   name="fecha_tentativa"
-                  disabled={!formularioActivo}
                   class={campoClase}
                 />
               </div>
@@ -210,7 +160,6 @@ const etiquetaClase = "block text-sm text-brown";
                   type="number"
                   name="numero_de_invitados"
                   min="1"
-                  disabled={!formularioActivo}
                   placeholder="150"
                   class={campoClase}
                 />
@@ -223,7 +172,6 @@ const etiquetaClase = "block text-sm text-brown";
                 id="mensaje"
                 name="mensaje"
                 rows="5"
-                disabled={!formularioActivo}
                 placeholder="Cuéntanos sobre tu evento: qué imaginas, qué dudas tienes…"
                 class={campoClase}
               />
@@ -231,15 +179,14 @@ const etiquetaClase = "block text-sm text-brown";
 
             <button
               type="submit"
-              disabled={!formularioActivo}
               class="w-full rounded-full bg-olive px-8 py-3.5 text-cream transition hover:bg-olive-dark disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
-              Enviar mensaje
+              Enviar por WhatsApp
             </button>
 
             <p class="text-xs text-ink/50">
-              Al enviar, tus datos llegan directamente a nuestro correo. No los
-              compartimos con nadie más.
+              Al presionar el botón se abre WhatsApp con tu mensaje ya escrito.
+              Solo tienes que presionar enviar.
             </p>
           </form>
         </div>
@@ -366,18 +313,64 @@ const etiquetaClase = "block text-sm text-brown";
   </section>
 </BaseLayout>
 
-<script>
+<script is:inline define:vars={{ numeroWhatsApp: site.whatsapp.number }}>
   /*
-    Muestra el mensaje de "¡Gracias!" cuando la persona regresa
-    después de enviar el formulario (la dirección trae "?enviado=1").
-    También sube la vista hasta el mensaje para que se vea de inmediato.
+    ENVÍO POR WHATSAPP
+    ------------------------------------------------------------
+    Toma lo que la persona escribió en el formulario, arma un
+    mensaje ordenado y abre WhatsApp con ese texto ya puesto.
+    Nada se manda por correo y nada se guarda en ningún servidor:
+    el mensaje viaja desde el WhatsApp de la persona al del rancho.
   */
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("enviado") === "1") {
-    const aviso = document.getElementById("mensaje-exito");
-    if (aviso) {
-      aviso.hidden = false;
-      aviso.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+  const formulario = document.getElementById("form-whatsapp");
+
+  if (formulario) {
+    formulario.addEventListener("submit", (evento) => {
+      // Evitamos que el navegador intente "enviar" el formulario solo.
+      evento.preventDefault();
+
+      const datos = new FormData(formulario);
+      const valor = (campo) => String(datos.get(campo) || "").trim();
+
+      const lineas = ["Hola, me interesa Hacienda Olivares.", ""];
+
+      // Solo agregamos los datos que la persona sí llenó.
+      const agregar = (etiqueta, campo) => {
+        const contenido = valor(campo);
+        if (contenido) lineas.push(etiqueta + ": " + contenido);
+      };
+
+      agregar("Nombre", "nombre");
+      agregar("Teléfono", "telefono");
+      agregar("Correo", "correo");
+      agregar("Tipo de evento", "tipo_de_evento");
+      agregar("Fecha tentativa", "fecha_tentativa");
+      agregar("Invitados", "numero_de_invitados");
+
+      // El mensaje libre va al final, separado del resto.
+      const mensaje = valor("mensaje");
+      if (mensaje) lineas.push("", mensaje);
+
+      const url =
+        "https://wa.me/" +
+        numeroWhatsApp +
+        "?text=" +
+        encodeURIComponent(lineas.join("\n"));
+
+      // Abrimos WhatsApp en otra pestaña (o en la app, si es celular).
+      // Si el navegador bloquea la ventana nueva, usamos la misma pestaña.
+      const ventana = window.open(url, "_blank");
+      if (!ventana) {
+        window.location.href = url;
+        return;
+      }
+
+      // Recordatorio de que todavía falta presionar "enviar" en WhatsApp.
+      const aviso = document.getElementById("mensaje-exito");
+      if (aviso) {
+        aviso.hidden = false;
+        aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
   }
 </script>
